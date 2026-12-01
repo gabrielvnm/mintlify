@@ -2,8 +2,121 @@
 title: "Troubleshoot"
 ---
 
-This page contains some common errors that can be met while using the API.
+This page describes common errors you may encounter while using the API.
 
 ## Response shape
 
-Every error 
+Every error has the following structure : 
+
+```json
+{ 
+	"error": ..., 
+	"message": ... 
+}
+```
+
+The `error` field is a short error type (for example, `Not Found`), and `message` explains the specific problem.
+
+## Connectivity
+
+Currently, the API does not offer a health check endpoint, but you can send a request to any of the endpoints to check if the server is online, even with invalid fields. If you get any of the errors described below, or a success message, that means that the server is online.
+
+<Tip>
+  Remember that the first request you send might take up to 60 seconds to finish.
+</Tip>
+
+## Authentication
+
+This error occurs when the request uses an invalid API key, or when the API key is missing from the header.
+
+```json
+{
+    "error": "Unauthorized",
+    "message": "Missing or invalid API key. Provide a valid key in the Authorization header as: Bearer <api_key>"
+}
+```
+
+To fix this, add a valid Bearer token to the Authorization header, or check that your key is correct.
+
+## Bad Request
+
+These errors mean that there is a problem with the body of the request, like a missing or invalid field.
+
+### Missing field
+
+```json
+{
+    "error": "Bad Request",
+    "message": "The 'name' field is required and must be a non-empty string."
+}
+```
+
+This error occurs with a missing `name `field in POST /projects. To fix this error, make sure your request has a valid `name` field that is not an empty string.
+
+### Invalid enum
+
+```json
+{
+    "error": "Bad Request",
+    "message": "Invalid status 'completed'. Allowed values are: pending, in_progress, done."
+}
+```
+
+This error occurs when trying to PATCH a task with an invalid `status `field, like `completed`. Make sure the status field in the JSON is one of `pending`, `in_progress` or `done`.
+
+### Missing ID
+
+```json
+{
+    "error": "Bad Request",
+    "message": "The 'project_id' field is required."
+}
+```
+
+This error occurs when sending a POST /tasks request without the required `project_id`. To fix it, make sure your request has a valid `project_id` field.
+
+## Not Found
+
+These errors can happen when trying to access nonexistent endpoints, for example with a wrong `project_id` or an unsupported URL.
+
+### Invalid Endpoint
+
+```json
+{
+    "error": "Not Found",
+    "message": "The endpoint 'GET /tasks' does not exist."
+}
+```
+
+This error means that you are trying to access an invalid endpoint. Check [API Reference](https://gvnm.mintlify.site/api-reference/create-a-project) for all the available endpoints.
+
+### Invalid Project ID 
+
+```json
+{
+    "error": "Not Found",
+    "message": "No project found with project_id '00000000-0000-0000-0000-000000000000'."
+}
+```
+
+This error occurs when you call `GET /projects/{project_id}/tasks` with a `project_id` that does not exist. Check your URL and make sure it has a valid `project_id`.
+
+```json
+{
+    "error": "Not Found",
+    "message": "No project found with project_id '00000000-0000-0000-0000-000000000000'. Create a project first using POST /projects."
+}
+```
+
+A similar error occurs when you create a task (`POST /tasks`) with an invalid `project_id`. If that's the case, make sure the body has a valid `project_id` when creating a new task.
+
+### Invalid Task ID URL
+
+```json
+{
+    "error": "Not Found",
+    "message": "No task found with task_id '00000000-0000-0000-0000-000000000000'."
+}
+```
+
+This error occurs when trying to PATCH or DELETE a task with an invalid ID. Check your URL to make sure it has a valid `task_id`.

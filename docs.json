@@ -4,7 +4,7 @@
   "name": "TaskAPI",
   "colors": {
     "primary": "#fcba03",
-    "light": "#000050",
+    "light": "#fcba03",
     "dark": "#fcba03"
   },
   "navigation": {
