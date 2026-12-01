@@ -12,7 +12,7 @@ All TaskFlow requests require an API key sent as a Bearer token. Store it in an 
 export TASKFLOW_API_KEY="your-api-key-here"
 ```
 
-Every request below uses `$TASKFLOW_API_KEY`. If you see a `401 Unauthorized`, confirm the variable is set and the header reads `Authorization: Bearer <your-key>`.
+Every request below uses `$TASKFLOW_API_KEY`. If you see a `401 Unauthorized`, confirm the variable is set and the header reads `Authorization: Bearer <your-key>`. Curl is also a requirement for the requests. Most modern operating systems come with it pre-installed, but if you do not have it, you can install it [here](https://curl.se/).
 
 ## 1. Create a project
 
@@ -42,6 +42,10 @@ Example response:
 ```
 
 Save the **project_id** from the response, you will need it for the next steps.
+
+<Note>
+  The first request sent might take up to 60 seconds to complete, while the remote server is starting up.
+</Note>
 
 ## 2. Create a task in the project
 

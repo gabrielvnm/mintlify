@@ -1,3 +1,52 @@
 ---
 title: "Concepts"
 ---
+
+This page contains the concepts behind the TaskFlow API.
+
+## Architecture
+
+TaskFlow is a task management API, and it features five endpoints. In TaskFlow, a task is always subordinate to a project. Each project has a unique `project_id`, and each task has a unique `task_id`. This hierarchy determines the API's call order: you must create a project first to obtain `project_id`, and only then can you create tasks. You must create a task first to obtain `task_id`, and only then can you update or delete it.
+
+## Projects
+
+Projects are objects used to group tasks that share the same objective. A project's goal should be broader than a task's, while still specific enough to distinguish it from other projects. 
+
+The project object contains the following fields:
+
+| Field | Type | Description |
+| :-- | :-- | :-- |
+| `project_id` | string (UUID) | Unique ID for the project. Generated automatically on project creation. This value is used for creating tasks. |
+| `name` | string | The title of the project. This is a human-readable identifier for the project, it's advised to use descriptive titles. |
+| `description` | string \| null | Description of the project. This field is optional. |
+| `created_at` | string (ISO 8601 date-time) | Creation date of the project. Set by the server at creation and never changes. |
+
+The architecture of the platform does not support listing all projects, so it's important to save the `project_id` after creating a project, because there is no way to retrieve the ID if you forget it.
+
+## Tasks
+
+A task is an object with a clear goal that is more specific than a project's. Tasks in the same project should have distinct, smaller objectives that contribute to the project's overall objective. It is also possible to track the progress of a task by using the `status` field.
+
+The task object contains the following fields: 
+
+| Field | Type | Description |
+| :-- | :-- | :-- |
+| `task_id` | string (UUID) | Unique ID for the task. Generated automatically on task creation. This value is used for updating or deleting tasks. |
+| `project_id` | string (UUID) | Project ID that connects the task to a project. Must reference an existing project ID. |
+| `title` | string | The title of the task. This is a human-readable identifier for the task. It's advised to use descriptive titles. |
+| `description` | string \| null | The description of the task. This field is optional. |
+| `status` | string (enum) | This describes the current status of the task. It can be one of `pending`, `in_progress`, `done`. Defaults to `pending` on creation. |
+| `created_at` | string (ISO 8601 date-time) | The creation date of the task. Set at creation and never changes. |
+| `updated_at` | string (ISO 8601 date-time) | Date of the last update. Set at creation, refreshed on every successful PATCH. |
+
+As with `project_id`, save the `task_id`. It is the main field for interacting with a task after creation. However, unlike Projects, it's possible to retrieve the `task_id` by using the `GET /projects/{project_id}/tasks` endpoint to list all tasks under the selected project.
+
+The lifecycle of a task follows the sequence `pending` > `in_progress` > `done`. Finished tasks can be used as a useful measure of the project's progress.
+
+## Limitations
+
+The first API call might take up to 60 seconds to be completed while the server boots.
+
+Currently, TaskFlow demo server does not support data persistence. Any projects or tasks created will be limited to the current session, and will be deleted once the server shuts down after around 15 minutes of inactivity. 
+
+If you have any issues while using TaskFlow, check our Troubleshooting page.

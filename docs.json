@@ -3,9 +3,9 @@
   "theme": "mint",
   "name": "TaskAPI",
   "colors": {
-    "primary": "#0000A0",
+    "primary": "#fcba03",
     "light": "#000050",
-    "dark": "#0000A0"
+    "dark": "#fcba03"
   },
   "navigation": {
     "global": {
@@ -27,7 +27,7 @@
       {
         "group": "Getting Started",
         "pages": [
-          "testing",
+          "quickstart",
           "concepts",
           "troubleshoot"
         ]
